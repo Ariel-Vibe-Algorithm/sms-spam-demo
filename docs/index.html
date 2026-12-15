@@ -5,13 +5,102 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>האם ההודעה היא ספאם?</title>
 <style>
-  body { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; max-width: 40rem; margin: 4rem auto; padding: 0 1rem; color: #222; line-height: 1.6; }
-  h1 { font-size: 1.6rem; }
-  p { color: #555; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; color: #222; line-height: 1.5; }
+  h1 { font-size: 1.8rem; margin-bottom: .2rem; }
+  h2 { font-size: 1.3rem; margin-top: 2.5rem; border-bottom: 2px solid #ddd; padding-bottom: .3rem; }
+  .lead { color: #555; }
+  table { border-collapse: collapse; width: 100%; margin-top: .8rem; }
+  th, td { border: 1px solid #ddd; padding: .45rem .6rem; text-align: right; vertical-align: top; }
+  thead th { background: #f3f3f3; }
+  tr.chosen { background: #e8f2ff; font-weight: 600; }
+  th, td { white-space: nowrap; }
+  td.msg { white-space: normal; unicode-bidi: plaintext; text-align: start; width: 100%; }
+  tr.wrong { background: #fdecec; }
+  tr.wrong td:last-child { color: #b00020; font-weight: 600; }
+  tr.right td:last-child { color: #1b7f3a; }
+  .numbers { font-size: 1.1rem; background: #f7f7f7; padding: .8rem 1rem; border-radius: 6px; }
+  .empty { border: 2px dashed #999; border-radius: 6px; min-height: 9rem; padding: 1rem; color: #888; }
+  footer { margin-top: 3rem; font-size: .85rem; color: #777; }
 </style>
 </head>
 <body>
+
 <h1>האם ההודעה היא ספאם?</h1>
-<p>העמוד ייבנה במפגש.</p>
+<p class="lead">5,574 הודעות SMS באנגלית. שלושה מודלים, ומודל אחד שבחרנו. כל המספרים נספרו על נתוני הבדיקה: 1,116 הודעות, 172 מהן ספאם.</p>
+
+<h2>1. טבלת ההשוואה</h2>
+<p>תפס: כמה הודעות ספאם מתוך כל הספאם בבדיקה. recall: אותו דבר באחוזים. precision: מכל הפעמים שאמרנו "ספאם", בכמה צדקנו. העמודה האחרונה נמדדה על נתוני האימון.</p>
+<table>
+<thead><tr><th></th><th>תפס</th><th>recall</th><th>precision</th><th>דיוק</th><th>recall על האימון</th></tr></thead>
+<tbody>
+<tr><th scope="row">תמיד &quot;לא ספאם&quot; (baseline)</th><td>0 מתוך 172</td><td>0%</td><td>-</td><td>84.6%</td><td>-</td></tr>
+<tr><th scope="row">כלל: אחת המילים free, win, prize</th><td>76 מתוך 172</td><td>44%</td><td>86%</td><td>90.3%</td><td>-</td></tr>
+<tr class="chosen"><th scope="row">logistic regression</th><td>164 מתוך 172</td><td>95%</td><td>93%</td><td>98.1%</td><td>99%</td></tr>
+<tr><th scope="row">עץ החלטה</th><td>139 מתוך 172</td><td>81%</td><td>84%</td><td>94.7%</td><td>100%</td></tr>
+<tr><th scope="row">Random Forest</th><td>152 מתוך 172</td><td>88%</td><td>100%</td><td>98.2%</td><td>100%</td></tr>
+</tbody>
+</table>
+
+<h2>2. המודל שבחרנו: logistic regression</h2>
+<p>הטעות היקרה כאן היא הודעת ספאם שעוברת, ולכן בחרנו לפי recall: המודל הזה תופס 164 מתוך 172 הודעות ספאם. ה-Random Forest לא חסם אף הודעה אמיתית, אבל פספס יותר ספאם.</p>
+
+<h2>3. ‏30 הודעות מהבדיקה, בהגרלה</h2>
+<p class="numbers">המודל צדק ב-29 מתוך 30 (96.7%). על כל הבדיקה: 1,095 מתוך 1,116 (98.1%).</p>
+<table>
+<thead><tr><th>#</th><th>ההודעה</th><th>מה היה</th><th>מה המודל אמר</th><th>צדק?</th></tr></thead>
+<tbody>
+<tr class="right"><td>1</td><td class="msg" dir="auto">No it was cancelled yeah baby! Well that sounds important so i understand my darlin give me a ring later on this fone love Kate x</td><td>לא ספאם</td><td>לא ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>2</td><td class="msg" dir="auto">7 at esplanade.. Do ü mind giving me a lift cos i got no car today..</td><td>לא ספאם</td><td>לא ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>3</td><td class="msg" dir="auto">If i let you do this, i want you in the house by 8am.</td><td>לא ספאם</td><td>לא ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>4</td><td class="msg" dir="auto">You give us back my id proof and  &amp;lt;#&amp;gt;  rs. We wont allow you to work. We will come to your home within days</td><td>לא ספאם</td><td>לא ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>5</td><td class="msg" dir="auto">You have 1 new message. Call 0207-083-6089</td><td>ספאם</td><td>ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>6</td><td class="msg" dir="auto">I cant pick the phone right now. Pls send a message</td><td>לא ספאם</td><td>לא ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>7</td><td class="msg" dir="auto">Under the sea, there lays a rock. In the rock, there is an envelope. In the envelope, there is a paper. On the paper, there are 3 words... &#x27;</td><td>לא ספאם</td><td>לא ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>8</td><td class="msg" dir="auto">I will cme i want to go to hos 2morow. After that i wil cme. This what i got from her dear what to do. She didnt say any time</td><td>לא ספאם</td><td>לא ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>9</td><td class="msg" dir="auto">Ü wait 4 me in sch i finish ard 5..</td><td>לא ספאם</td><td>לא ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>10</td><td class="msg" dir="auto">K I&#x27;ll head out in a few mins, see you there</td><td>לא ספאם</td><td>לא ספאם</td><td>צדק</td></tr>
+<tr class="wrong"><td>11</td><td class="msg" dir="auto">Now am free call me pa.</td><td>לא ספאם</td><td>ספאם</td><td>טעה</td></tr>
+<tr class="right"><td>12</td><td class="msg" dir="auto">Can you say what happen</td><td>לא ספאם</td><td>לא ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>13</td><td class="msg" dir="auto">WHAT TIME U WRKIN?</td><td>לא ספאם</td><td>לא ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>14</td><td class="msg" dir="auto">Please CALL 08712402902 immediately as there is an urgent message waiting for you.</td><td>ספאם</td><td>ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>15</td><td class="msg" dir="auto">Give her something to drink, if she takes it and doesn&#x27;t vomit then you her temp might drop. If she unmits however let me know.</td><td>לא ספאם</td><td>לא ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>16</td><td class="msg" dir="auto">Refused a loan? Secured or Unsecured? Can&#x27;t get credit? Call free now 0800 195 6669 or text back &#x27;help&#x27; &amp; we will!</td><td>ספאם</td><td>ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>17</td><td class="msg" dir="auto">Good evening Sir, hope you are having a nice day. I wanted to bring it to your notice that I have been late in paying rent for the past few months and have had to pay a $ &amp;lt;#&amp;gt;  charge. I felt it would be inconsiderate of me to nag about something you give at great cost to yourself and that&#x27;s why i didnt speak up. I however am in a recession and wont be able to pay the charge this month hence my askin well ahead of month&#x27;s end. Can you please help. Thank you for everything.</td><td>לא ספאם</td><td>לא ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>18</td><td class="msg" dir="auto">Bloody hell, cant believe you forgot my surname Mr . Ill give u a clue, its spanish and begins with m... </td><td>לא ספאם</td><td>לא ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>19</td><td class="msg" dir="auto">Thats cool. i liked your photos. You are very sexy!</td><td>לא ספאם</td><td>לא ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>20</td><td class="msg" dir="auto">Auntie huai juan never pick up her phone</td><td>לא ספאם</td><td>לא ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>21</td><td class="msg" dir="auto">Depends on quality. If you want the type i sent boye, faded glory, then about 6. If you want ralphs maybe 2</td><td>לא ספאם</td><td>לא ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>22</td><td class="msg" dir="auto">Dear i have reache room</td><td>לא ספאם</td><td>לא ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>23</td><td class="msg" dir="auto">Change again... It&#x27;s e one next to escalator...</td><td>לא ספאם</td><td>לא ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>24</td><td class="msg" dir="auto">It didnt work again oh. Ok goodnight then. I.ll fix and have it ready by the time you wake up. You are very dearly missed have a good night sleep.</td><td>לא ספאם</td><td>לא ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>25</td><td class="msg" dir="auto">I was slept that time.you there?</td><td>לא ספאם</td><td>לא ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>26</td><td class="msg" dir="auto">Ü v ma fan...</td><td>לא ספאם</td><td>לא ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>27</td><td class="msg" dir="auto">Oh ya ya. I remember da. .</td><td>לא ספאם</td><td>לא ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>28</td><td class="msg" dir="auto">&#x27;An Amazing Quote&#x27;&#x27; - &quot;Sometimes in life its difficult to decide whats wrong!! a lie that brings a smile or the truth that brings a tear....&quot;</td><td>לא ספאם</td><td>לא ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>29</td><td class="msg" dir="auto">Ah, well that confuses things, doesn‘t it?</td><td>לא ספאם</td><td>לא ספאם</td><td>צדק</td></tr>
+<tr class="right"><td>30</td><td class="msg" dir="auto">Quite late lar... Ard 12 anyway i wun b drivin...</td><td>לא ספאם</td><td>לא ספאם</td><td>צדק</td></tr>
+</tbody>
+</table>
+
+<h2>4. חמש הודעות שהמצאנו</h2>
+<p>ההסתברות לספאם, לפי המודל. מ-0.5 ומעלה הוא אומר "ספאם".</p>
+<table>
+<thead><tr><th>#</th><th>ההודעה</th><th>הסתברות לספאם</th><th>מה המודל אמר</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="msg" dir="auto">Congratulations! You have won a free prize. Call 09061234567 now to claim</td><td>0.99</td><td>ספאם</td></tr>
+<tr><td>2</td><td class="msg" dir="auto">Hey, are we still meeting for lunch tomorrow?</td><td>0.07</td><td>לא ספאם</td></tr>
+<tr><td>3</td><td class="msg" dir="auto">URGENT your account is locked, reply with your PIN</td><td>0.90</td><td>ספאם</td></tr>
+<tr><td>4</td><td class="msg" dir="auto">free for coffee later?</td><td>0.45</td><td>לא ספאם</td></tr>
+<tr><td>5</td><td class="msg" dir="auto">היי, מה נשמע? נפגשים מחר בקפיטריה?</td><td>0.19</td><td>לא ספאם</td></tr>
+</tbody>
+</table>
+
+<h2>5. ההסבר שלנו: למה ה-30 יצאו שונות מכל הבדיקה</h2>
+<div class="empty">
+<!-- The team writes its own explanation here. -->
+</div>
+
+<footer>הנתונים: SMS Spam Collection של Almeida ו-Hidalgo, מתוך UCI Machine Learning Repository, ברישיון CC BY 4.0.</footer>
+
 </body>
 </html>
