@@ -12,6 +12,7 @@
   table { border-collapse: collapse; width: 100%; margin-top: .8rem; }
   th, td { border: 1px solid #ddd; padding: .45rem .6rem; text-align: right; vertical-align: top; }
   thead th { background: #f3f3f3; }
+  thead small { font-weight: normal; color: #666; }
   tr.chosen { background: #e8f2ff; font-weight: 600; }
   th, td { white-space: nowrap; }
   td.msg { white-space: normal; unicode-bidi: plaintext; text-align: start; width: 100%; }
@@ -26,26 +27,26 @@
 <body>
 
 <h1>האם ההודעה היא ספאם?</h1>
-<p class="lead">5,574 הודעות SMS באנגלית. שלושה מודלים, ומודל אחד שבחרנו. כל המספרים נספרו על נתוני הבדיקה: 1,116 הודעות, 172 מהן ספאם.</p>
+<p class="lead">5,574 הודעות SMS באנגלית. שלושה מודלים, ומודל אחד שבחרנו. כל המספרים נספרו על ה-test, שיש בו 1,116 הודעות, 172 מהן ספאם ו-944 אמיתיות.</p>
 
 <h2>1. טבלת ההשוואה</h2>
-<p>תפס: כמה הודעות ספאם מתוך כל הספאם בבדיקה. recall: אותו דבר באחוזים. precision: מכל הפעמים שאמרנו "ספאם", בכמה צדקנו. העמודה האחרונה נמדדה על נתוני האימון.</p>
+<p>פספוס: הודעת ספאם שהמודל העביר. התראת שווא: הודעה אמיתית שהמודל קרא לה ספאם. accuracy: בכמה הודעות מתוך כל ה-test צדקנו. recall: כמה מהספאם תפסנו. precision: מכל הפעמים שאמרנו "ספאם", בכמה צדקנו. העמודה האחרונה נמדדה על ה-train.</p>
 <table>
-<thead><tr><th></th><th>תפס</th><th>recall</th><th>precision</th><th>דיוק</th><th>recall על האימון</th></tr></thead>
+<thead><tr><th></th><th>פספוס<br><small>מתוך הספאם ב-test</small></th><th>התראת שווא<br><small>מתוך ההודעות האמיתיות ב-test</small></th><th>accuracy</th><th>recall</th><th>precision</th><th>recall על ה-train</th></tr></thead>
 <tbody>
-<tr><th scope="row">תמיד &quot;לא ספאם&quot; (baseline)</th><td>0 מתוך 172</td><td>0%</td><td>-</td><td>84.6%</td><td>-</td></tr>
-<tr><th scope="row">כלל: אחת המילים free, win, prize</th><td>76 מתוך 172</td><td>44%</td><td>86%</td><td>90.3%</td><td>-</td></tr>
-<tr class="chosen"><th scope="row">logistic regression</th><td>164 מתוך 172</td><td>95%</td><td>93%</td><td>98.1%</td><td>99%</td></tr>
-<tr><th scope="row">עץ החלטה</th><td>139 מתוך 172</td><td>81%</td><td>84%</td><td>94.7%</td><td>100%</td></tr>
-<tr><th scope="row">Random Forest</th><td>152 מתוך 172</td><td>88%</td><td>100%</td><td>98.2%</td><td>100%</td></tr>
+<tr><th scope="row">baseline: תמיד &quot;לא ספאם&quot;</th><td>172 מתוך 172</td><td>0 מתוך 944</td><td>84.6%</td><td>0%</td><td>-</td><td>-</td></tr>
+<tr><th scope="row">כלל: free, win, prize</th><td>96 מתוך 172</td><td>12 מתוך 944</td><td>90.3%</td><td>44%</td><td>86%</td><td>-</td></tr>
+<tr class="chosen"><th scope="row">logistic regression</th><td>8 מתוך 172</td><td>13 מתוך 944</td><td>98.1%</td><td>95%</td><td>93%</td><td>99%</td></tr>
+<tr><th scope="row">עץ החלטה</th><td>33 מתוך 172</td><td>26 מתוך 944</td><td>94.7%</td><td>81%</td><td>84%</td><td>100%</td></tr>
+<tr><th scope="row">Random Forest</th><td>20 מתוך 172</td><td>0 מתוך 944</td><td>98.2%</td><td>88%</td><td>100%</td><td>100%</td></tr>
 </tbody>
 </table>
 
 <h2>2. המודל שבחרנו: logistic regression</h2>
-<p>הטעות היקרה כאן היא הודעת ספאם שעוברת, ולכן בחרנו לפי recall: המודל הזה תופס 164 מתוך 172 הודעות ספאם. ה-Random Forest לא חסם אף הודעה אמיתית, אבל פספס יותר ספאם.</p>
+<p>הטעות היקרה כאן היא פספוס: הודעת ספאם שעוברת. לכן בחרנו את המודל עם הכי מעט פספוסים: 8 מתוך 172. ה-Random Forest לא חסם אף הודעה אמיתית, אבל פספס 20 מתוך 172.</p>
 
-<h2>3. ‏30 הודעות מהבדיקה, בהגרלה</h2>
-<p class="numbers">המודל צדק ב-29 מתוך 30 (96.7%). על כל הבדיקה: 1,095 מתוך 1,116 (98.1%).</p>
+<h2>3. ‏30 הודעות מה-test, בהגרלה</h2>
+<p class="numbers">המודל צדק ב-29 מתוך 30 (96.7%). על כל ה-test הוא צדק ב-1,095 מתוך 1,116 (98.1%).</p>
 <table>
 <thead><tr><th>#</th><th>ההודעה</th><th>מה היה</th><th>מה המודל אמר</th><th>צדק?</th></tr></thead>
 <tbody>
@@ -95,7 +96,7 @@
 </tbody>
 </table>
 
-<h2>5. ההסבר שלנו: למה ה-30 יצאו שונות מכל הבדיקה</h2>
+<h2>5. ההסבר שלנו: למה ה-30 יצאו שונות מכל ה-test</h2>
 <div class="empty">
 <!-- The team writes its own explanation here. -->
 </div>
