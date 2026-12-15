@@ -1,0 +1,8 @@
+# Local Python environment
+venv_*/
+__pycache__/
+.ipynb_checkpoints/
+
+# Machine-local files
+.DS_Store
+.claude/settings.local.json
