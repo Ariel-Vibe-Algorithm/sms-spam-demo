@@ -44,4 +44,6 @@ There are no tests, linter or build. Notebooks run from the repo root (they read
 - Every number written in a markdown file or in the page is copied from what the notebook printed.
 - Choosing the model and explaining the gap between the 30 messages and the full test belong to the team: when asked to leave them out, leave them out.
 - `docs/index.html` is a single static page served by GitHub Pages from the `docs/` folder: no server, no model running in it, no external files or libraries, relative paths only.
+- In student-facing text keep these terms in English, as the class slides do: train, test, baseline, accuracy, recall, precision, overfitting, and the model names logistic regression and Random Forest («עץ החלטה» stays Hebrew). The two mistakes are called «פספוס» (a spam message the model let through) and «התראת שווא» (a real message the model called spam).
+- The comparison table's columns, in order: פספוס (מתוך הספאם ב-test), התראת שווא (מתוך ההודעות האמיתיות ב-test), accuracy, recall, precision, recall על ה-train.
 - Commit messages are in English.
